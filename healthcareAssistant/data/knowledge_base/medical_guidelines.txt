@@ -1,0 +1,405 @@
+DIABETES MELLITUS - COMPREHENSIVE GUIDE
+
+Overview:
+Diabetes mellitus is a chronic metabolic disorder characterized by elevated blood glucose levels due to insufficient insulin production, insulin resistance, or both. It affects how the body processes blood sugar (glucose), which is vital for health as it's an important source of energy for cells.
+
+Types of Diabetes:
+
+1. Type 1 Diabetes:
+- Autoimmune condition where the body attacks insulin-producing beta cells in the pancreas
+- Usually diagnosed in children and young adults
+- Requires lifelong insulin therapy
+- Accounts for 5-10% of all diabetes cases
+- Cannot be prevented with current knowledge
+
+2. Type 2 Diabetes:
+- Most common form (90-95% of cases)
+- Body becomes resistant to insulin or doesn't produce enough
+- Often associated with obesity, physical inactivity, and genetic factors
+- Can often be managed with lifestyle changes, oral medications, and sometimes insulin
+- Preventable or can be delayed through healthy lifestyle choices
+
+3. Gestational Diabetes:
+- Develops during pregnancy
+- Usually resolves after delivery
+- Increases risk of Type 2 diabetes later in life
+- Requires monitoring and management during pregnancy
+
+Symptoms:
+- Increased thirst and frequent urination
+- Extreme hunger
+- Unexplained weight loss
+- Fatigue and weakness
+- Blurred vision
+- Slow-healing sores or frequent infections
+- Tingling or numbness in hands or feet
+
+Diagnosis:
+- Fasting Plasma Glucose Test: ≥126 mg/dL (7.0 mmol/L)
+- A1C Test: ≥6.5%
+- Random Plasma Glucose Test: ≥200 mg/dL (11.1 mmol/L) with symptoms
+- Oral Glucose Tolerance Test: ≥200 mg/dL (11.1 mmol/L)
+
+Management:
+1. Lifestyle Modifications:
+   - Healthy diet (balanced, portion-controlled)
+   - Regular physical activity (150 minutes/week moderate exercise)
+   - Weight management
+   - Stress reduction
+   - Adequate sleep
+
+2. Medications:
+   - Metformin (first-line for Type 2)
+   - Sulfonylureas
+   - DPP-4 inhibitors
+   - GLP-1 receptor agonists
+   - SGLT2 inhibitors
+   - Insulin (various types)
+
+3. Monitoring:
+   - Regular blood glucose checking
+   - A1C testing every 3-6 months
+   - Regular doctor visits
+   - Foot care and eye exams
+
+Complications:
+Short-term:
+- Hypoglycemia (low blood sugar)
+- Hyperglycemia (high blood sugar)
+- Diabetic ketoacidosis (Type 1)
+
+Long-term:
+- Cardiovascular disease
+- Neuropathy (nerve damage)
+- Nephropathy (kidney disease)
+- Retinopathy (eye damage, potential blindness)
+- Foot problems and amputations
+
+Prevention (Type 2):
+- Maintain healthy weight
+- Stay physically active
+- Eat a healthy diet
+- Avoid tobacco
+- Regular health screenings
+
+---
+
+HYPERTENSION (HIGH BLOOD PRESSURE) - CLINICAL GUIDE
+
+Overview:
+Hypertension is a chronic medical condition where blood pressure in the arteries is persistently elevated. It's often called the "silent killer" because it usually has no symptoms until it causes serious complications. Blood pressure is measured in millimeters of mercury (mmHg) and expressed as two numbers: systolic over diastolic.
+
+Blood Pressure Categories:
+- Normal: <120/80 mmHg
+- Elevated: 120-129/<80 mmHg
+- Hypertension Stage 1: 130-139/80-89 mmHg
+- Hypertension Stage 2: ≥140/90 mmHg
+- Hypertensive Crisis: >180/120 mmHg (requires immediate medical attention)
+
+Types:
+1. Primary (Essential) Hypertension:
+   - No identifiable cause
+   - Develops gradually over years
+   - 90-95% of cases
+   - Risk factors: age, genetics, lifestyle
+
+2. Secondary Hypertension:
+   - Caused by underlying condition
+   - 5-10% of cases
+   - Causes include kidney disease, hormonal disorders, certain medications, sleep apnea
+
+Risk Factors:
+- Age (risk increases with age)
+- Family history
+- Obesity or overweight
+- Physical inactivity
+- High sodium diet
+- Low potassium intake
+- Excessive alcohol consumption
+- Tobacco use
+- Chronic stress
+- Certain chronic conditions (diabetes, kidney disease, sleep apnea)
+
+Symptoms:
+Most people have no symptoms. When symptoms occur:
+- Severe headaches
+- Nosebleeds
+- Fatigue or confusion
+- Vision problems
+- Chest pain
+- Difficulty breathing
+- Irregular heartbeat
+- Blood in urine
+
+Diagnosis:
+- Multiple blood pressure readings over time
+- 24-hour ambulatory blood pressure monitoring
+- Home blood pressure monitoring
+- Physical examination
+- Blood and urine tests
+- ECG or echocardiogram
+- Assessment of target organ damage
+
+Treatment:
+
+1. Lifestyle Modifications:
+   - DASH diet (Dietary Approaches to Stop Hypertension)
+   - Reduce sodium intake (<2,300 mg/day, ideally <1,500 mg/day)
+   - Increase potassium-rich foods
+   - Maintain healthy weight (BMI 18.5-24.9)
+   - Regular aerobic exercise (150 minutes/week)
+   - Limit alcohol consumption
+   - Quit smoking
+   - Stress management
+   - Adequate sleep (7-9 hours/night)
+
+2. Medications:
+   - ACE Inhibitors (lisinopril, enalapril)
+   - ARBs (losartan, valsartan)
+   - Calcium Channel Blockers (amlodipine, diltiazem)
+   - Diuretics (hydrochlorothiazide, furosemide)
+   - Beta-Blockers (metoprolol, atenolol)
+   - Often combination therapy is needed
+
+Complications:
+- Heart attack
+- Stroke
+- Heart failure
+- Kidney disease
+- Vision loss
+- Sexual dysfunction
+- Peripheral artery disease
+- Aneurysm
+- Cognitive impairment
+
+Monitoring:
+- Regular blood pressure checks
+- Home monitoring for some patients
+- Periodic laboratory tests
+- Assessment for organ damage
+- Medication adherence review
+
+Prevention:
+- Maintain healthy weight
+- Exercise regularly
+- Eat healthy diet
+- Limit alcohol
+- Don't smoke
+- Manage stress
+- Regular blood pressure screening
+
+---
+
+ASTHMA - RESPIRATORY CONDITION GUIDE
+
+Overview:
+Asthma is a chronic inflammatory disease of the airways characterized by variable and recurring symptoms, reversible airflow obstruction, and bronchospasm. It affects people of all ages and can significantly impact quality of life.
+
+Pathophysiology:
+- Airway inflammation
+- Increased mucus production
+- Bronchospasm (muscle tightening around airways)
+- Airway hyperresponsiveness
+
+Types:
+1. Allergic Asthma: Triggered by allergens
+2. Non-Allergic Asthma: Triggered by stress, exercise, cold air, etc.
+3. Exercise-Induced Asthma: Triggered by physical activity
+4. Occupational Asthma: Work-related exposures
+5. Nocturnal Asthma: Symptoms worsen at night
+
+Common Triggers:
+- Allergens (pollen, dust mites, mold, pet dander)
+- Respiratory infections
+- Cold air
+- Exercise
+- Air pollutants and irritants
+- Certain medications (aspirin, beta-blockers)
+- Emotional stress
+- GERD (acid reflux)
+
+Symptoms:
+- Wheezing (whistling sound when breathing)
+- Shortness of breath
+- Chest tightness or pain
+- Coughing, especially at night or early morning
+- Difficulty sleeping due to breathing problems
+- Fatigue
+
+Severity Classification:
+1. Intermittent: Symptoms ≤2 days/week
+2. Mild Persistent: Symptoms >2 days/week but not daily
+3. Moderate Persistent: Daily symptoms
+4. Severe Persistent: Continuous symptoms
+
+Diagnosis:
+- Medical history and physical exam
+- Spirometry (lung function test)
+- Peak flow measurement
+- Methacholine challenge test
+- Allergy testing
+- Chest X-ray
+- Exhaled nitric oxide test
+
+Treatment:
+
+1. Quick-Relief (Rescue) Medications:
+   - Short-acting beta-agonists (albuterol, levalbuterol)
+   - Used for acute symptoms
+   - Should not be needed >2 days/week
+
+2. Long-Term Control Medications:
+   - Inhaled corticosteroids (fluticasone, budesonide)
+   - Long-acting beta-agonists (salmeterol, formoterol)
+   - Leukotriene modifiers (montelukast)
+   - Combination inhalers
+   - Biologics for severe asthma
+
+3. Asthma Action Plan:
+   - Green zone: Doing well
+   - Yellow zone: Symptoms getting worse
+   - Red zone: Medical emergency
+
+Management Strategies:
+- Identify and avoid triggers
+- Take medications as prescribed
+- Monitor symptoms and peak flow
+- Get vaccinated (flu, pneumonia)
+- Regular follow-up with healthcare provider
+- Maintain healthy lifestyle
+- Create allergen-free home environment
+
+Emergency Signs (Seek Immediate Care):
+- Severe breathlessness
+- Inability to speak in full sentences
+- Blue lips or fingernails
+- Severe wheezing or coughing
+- No improvement after using rescue inhaler
+- Peak flow <50% of personal best
+
+Prevention:
+- Avoid known triggers
+- Take control medications regularly
+- Get regular check-ups
+- Maintain healthy weight
+- Exercise regularly (with proper precautions)
+- Manage allergies and GERD
+- Annual flu vaccination
+
+---
+
+MENTAL HEALTH - ANXIETY AND DEPRESSION
+
+ANXIETY DISORDERS
+
+Overview:
+Anxiety disorders are characterized by excessive fear, worry, and related behavioral disturbances. They are among the most common mental health conditions, affecting millions of people worldwide.
+
+Types:
+1. Generalized Anxiety Disorder (GAD)
+2. Panic Disorder
+3. Social Anxiety Disorder
+4. Specific Phobias
+5. Separation Anxiety Disorder
+
+Symptoms:
+Physical:
+- Rapid heartbeat
+- Sweating
+- Trembling or shaking
+- Shortness of breath
+- Chest pain or discomfort
+- Nausea or stomach problems
+- Dizziness or lightheadedness
+- Muscle tension
+
+Psychological:
+- Excessive worry
+- Restlessness
+- Difficulty concentrating
+- Irritability
+- Sleep disturbances
+- Feeling of impending doom
+- Fear of losing control
+
+Treatment:
+1. Psychotherapy:
+   - Cognitive Behavioral Therapy (CBT)
+   - Exposure therapy
+   - Acceptance and Commitment Therapy (ACT)
+
+2. Medications:
+   - SSRIs (sertraline, escitalopram)
+   - SNRIs (venlafaxine, duloxetine)
+   - Benzodiazepines (short-term use)
+   - Buspirone
+
+3. Lifestyle:
+   - Regular exercise
+   - Adequate sleep
+   - Stress management
+   - Mindfulness and meditation
+   - Limit caffeine and alcohol
+
+---
+
+DEPRESSION (MAJOR DEPRESSIVE DISORDER)
+
+Overview:
+Depression is a common and serious medical illness that negatively affects how you feel, think, and act. It causes feelings of sadness and/or loss of interest in activities once enjoyed.
+
+Symptoms (5+ for 2+ weeks):
+- Persistent sad or empty mood
+- Loss of interest in activities
+- Changes in appetite or weight
+- Sleep disturbances (insomnia or hypersomnia)
+- Fatigue or loss of energy
+- Feelings of worthlessness or guilt
+- Difficulty concentrating
+- Thoughts of death or suicide
+
+Risk Factors:
+- Family history
+- Major life changes or trauma
+- Chronic medical conditions
+- Certain medications
+- Substance abuse
+- Biochemical factors
+
+Treatment:
+1. Psychotherapy:
+   - Cognitive Behavioral Therapy
+   - Interpersonal Therapy
+   - Psychodynamic Therapy
+
+2. Medications:
+   - SSRIs (fluoxetine, sertraline)
+   - SNRIs (venlafaxine, duloxetine)
+   - Atypical antidepressants (bupropion, mirtazapine)
+   - Tricyclic antidepressants
+
+3. Other Treatments:
+   - Electroconvulsive Therapy (ECT) for severe cases
+   - Transcranial Magnetic Stimulation (TMS)
+   - Light therapy for seasonal depression
+
+4. Self-Care:
+   - Regular exercise
+   - Healthy diet
+   - Adequate sleep
+   - Social connection
+   - Stress reduction
+   - Avoid alcohol and drugs
+
+Warning Signs for Emergency:
+- Suicidal thoughts or plans
+- Self-harm behaviors
+- Severe inability to function
+- Psychotic symptoms
+
+If experiencing suicidal thoughts, call:
+- National Suicide Prevention Lifeline: 988
+- Crisis Text Line: Text HOME to 741741
+- Emergency Services: 911
+
+Remember: Depression is treatable, and recovery is possible with proper care and support.
