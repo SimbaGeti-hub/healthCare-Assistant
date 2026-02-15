@@ -57,11 +57,11 @@ def initialize_session_state():
             st.error(f"Failed to initialize application: {str(e)}")
             st.stop()
     
-    if "show_sources" not in st.session_state:
-        st.session_state.show_sources = True
-    
     if "request_count" not in st.session_state:
         st.session_state.request_count = 0
+    
+    if "processing" not in st.session_state:
+        st.session_state.processing = False
 
 
 def display_sidebar():
@@ -109,15 +109,6 @@ def display_sidebar():
         - ⚡ Smart caching
         - 💰 Cost tracking
         """)
-        
-        st.markdown("---")
-        
-        # Settings
-        st.subheader("⚙️ Settings")
-        st.session_state.show_sources = st.checkbox(
-            "Show information sources",
-            value=st.session_state.show_sources
-        )
         
         st.markdown("---")
         
@@ -252,8 +243,51 @@ def display_chat_messages():
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
             
-            # EXPORT BUTTONS FOR ASSISTANT RESPONSES
+            # Show cache indicator if assistant message
             if message["role"] == "assistant":
+                if message.get("cached"):
+                    st.caption("⚡ Retrieved from cache (instant, $0.00)")
+                else:
+                    st.caption("🔄 Generated fresh response")
+                
+                # Show visualizations if tool was used
+                tool_used = message.get("tool_used")
+                if tool_used:
+                    try:
+                        if tool_used == "bmi_calculator":
+                            with st.expander("📊 BMI Visualization", expanded=True):
+                                from src.utils.tool_visualizer import create_bmi_gauge, create_bmi_range_chart
+                                from src.tools.bmi_calculator import bmi_calculator
+                                
+                                if hasattr(bmi_calculator, 'last_calculation'):
+                                    data = bmi_calculator.last_calculation
+                                    
+                                    col1, col2 = st.columns(2)
+                                    
+                                    with col1:
+                                        gauge = create_bmi_gauge(data['bmi'], data['category'])
+                                        st.plotly_chart(gauge, use_container_width=True)
+                                    
+                                    with col2:
+                                        range_chart = create_bmi_range_chart(
+                                            data['weight'], data['height'],
+                                            data['healthy_min'], data['healthy_max']
+                                        )
+                                        st.plotly_chart(range_chart, use_container_width=True)
+                        
+                        elif tool_used == "symptom_checker":
+                            with st.expander("📊 Urgency Level", expanded=True):
+                                from src.utils.tool_visualizer import create_urgency_gauge
+                                from src.tools.symptom_checker import symptom_checker
+                                
+                                if hasattr(symptom_checker, 'last_analysis'):
+                                    urgency = symptom_checker.last_analysis.get('urgency', 'moderate')
+                                    gauge = create_urgency_gauge(urgency)
+                                    st.plotly_chart(gauge, use_container_width=True)
+                    except Exception as e:
+                        st.caption("Visualization unavailable")
+                
+                # EXPORT BUTTONS FOR INDIVIDUAL RESPONSES
                 with st.expander("📥 Export this response"):
                     col1, col2, col3 = st.columns(3)
                     
@@ -261,12 +295,11 @@ def display_chat_messages():
                         single_export = {
                             "timestamp": datetime.now().isoformat(),
                             "query": st.session_state.messages[idx-1]["content"] if idx > 0 else "",
-                            "response": message["content"],
-                            "sources": message.get("sources", [])
+                            "response": message["content"]
                         }
                         
                         st.download_button(
-                            label="📄 Download JSON",
+                            label="📄 JSON",
                             data=json.dumps(single_export, indent=2),
                             file_name=f"response_{idx}.json",
                             mime="application/json",
@@ -283,7 +316,7 @@ def display_chat_messages():
                         writer.writerow(["assistant", message["content"][:500]])
                         
                         st.download_button(
-                            label="📊 Download CSV",
+                            label="📊 CSV",
                             data=output.getvalue(),
                             file_name=f"response_{idx}.csv",
                             mime="text/csv",
@@ -301,7 +334,7 @@ def display_chat_messages():
                             pdf_bytes = generate_pdf_report(messages_to_export)
                             
                             st.download_button(
-                                label="📕 Download PDF",
+                                label="📕 PDF",
                                 data=pdf_bytes,
                                 file_name=f"response_{idx}.pdf",
                                 mime="application/pdf",
@@ -309,23 +342,11 @@ def display_chat_messages():
                                 use_container_width=True
                             )
                         except:
-                            st.button("📕 Download PDF", disabled=True, use_container_width=True)
-            
-            # Display sources
-            if (message["role"] == "assistant" and 
-                "sources" in message and 
-                st.session_state.show_sources and 
-                message["sources"]):
-                
-                with st.expander("📚 View Sources"):
-                    for source in message["sources"]:
-                        st.markdown(f"**Source {source['index']}:** {source['source']}")
-                        st.text(source['content'])
-                        st.markdown("---")
+                            st.button("📕 PDF", disabled=True, use_container_width=True, key=f"pdf_disabled_{idx}")
 
 
 def display_export_section():
-    """Display export section."""
+    """Display full conversation export section."""
     if not st.session_state.messages:
         return
     
@@ -384,46 +405,73 @@ def display_export_section():
                     key="full_pdf"
                 )
             except:
-                st.button("📕 Download PDF", disabled=True, use_container_width=True)
+                st.button("📕 Download PDF", disabled=True, use_container_width=True, key="full_pdf_disabled")
 
 
 def process_user_input(prompt: str):
-    """Process user input and generate response."""
+    """Process user input and generate response with loading indicator."""
+    # Validate input
     is_valid, error_msg = validate_input(prompt, "query")
     if not is_valid:
         st.error(f"❌ {error_msg}")
         return
     
+    # Check rate limiting
     can_proceed, limit_msg = rate_limiter.can_proceed()
     if not can_proceed:
         st.warning(f"⚠️ {limit_msg}")
         return
     
+    # Add request to rate limiter
     rate_limiter.add_request()
     st.session_state.request_count += 1
     
+    # Add user message to chat
     st.session_state.messages.append({"role": "user", "content": prompt})
     
+    # Prepare chat history
     chat_history = st.session_state.messages[-MAX_CONVERSATION_HISTORY:]
     
     try:
-        start_time = time.time()
+        # Determine loading message based on query type
+        should_use, tool_name, _ = st.session_state.llm_chain._should_use_tool(prompt)
         
-        result = st.session_state.llm_chain.get_response(
-            query=prompt,
-            chat_history=chat_history
-        )
+        if should_use:
+            if tool_name == "bmi_calculator":
+                loading_msg = "📊 Calculating your BMI..."
+            elif tool_name == "symptom_checker":
+                loading_msg = "🩺 Analyzing your symptoms..."
+            elif tool_name == "medication_info":
+                loading_msg = "💊 Looking up medication information..."
+            elif tool_name == "appointment_scheduler":
+                loading_msg = "📅 Preparing appointment guidance..."
+            else:
+                loading_msg = "⚙️ Processing your request..."
+        else:
+            loading_msg = "🔍 Searching medical knowledge base..."
         
-        response_time = time.time() - start_time
+        # Show loading spinner
+        with st.spinner(loading_msg):
+            start_time = time.time()
+            
+            # Get response from LLM chain
+            result = st.session_state.llm_chain.get_response(
+                query=prompt,
+                chat_history=chat_history
+            )
+            
+            response_time = time.time() - start_time
+        
+        # Extract response data
         response_text = result["response"]
         sources = result.get("sources", [])
         tool_used = result.get("tool_used")
         cached = result.get("cached", False)
         
+        # Add assistant message to chat history
         st.session_state.messages.append({
             "role": "assistant",
             "content": response_text,
-            "sources": sources,
             "tool_used": tool_used,
             "cached": cached
         })
@@ -445,8 +493,6 @@ def process_user_input(prompt: str):
         except:
             pass
         
-        logger.info(f"Response generated for: {prompt[:50]}...")
-        
         # Log to analytics
         try:
             from src.utils.analytics import analytics
@@ -454,51 +500,21 @@ def process_user_input(prompt: str):
         except:
             pass
         
+        logger.info(f"Response generated for: {prompt[:50]}...")
+        
+        # Rerun to display the new message
         st.rerun()
         
     except Exception as e:
         error_message = f"I apologize, but I encountered an error: {str(e)}"
-        st.error(error_message)
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": error_message,
+            "tool_used": None,
+            "cached": False
+        })
         logger.error(f"Error: {str(e)}", exc_info=True)
-
-
-def display_tool_visualizations(tool_used):
-    """Display visualizations for tool results."""
-    try:
-        # BMI Visualizations
-        if tool_used == "bmi_calculator":
-            with st.expander("📊 BMI Visualization", expanded=True):
-                from src.utils.tool_visualizer import create_bmi_gauge, create_bmi_range_chart
-                from src.tools.bmi_calculator import bmi_calculator
-                
-                if hasattr(bmi_calculator, 'last_calculation'):
-                    data = bmi_calculator.last_calculation
-                    
-                    col1, col2 = st.columns(2)
-                    
-                    with col1:
-                        gauge = create_bmi_gauge(data['bmi'], data['category'])
-                        st.plotly_chart(gauge, use_container_width=True)
-                    
-                    with col2:
-                        range_chart = create_bmi_range_chart(
-                            data['weight'], data['height'],
-                            data['healthy_min'], data['healthy_max']
-                        )
-                        st.plotly_chart(range_chart, use_container_width=True)
-        
-        # Symptom Visualizations
-        elif tool_used == "symptom_checker":
-            with st.expander("📊 Urgency Level", expanded=True):
-                from src.utils.tool_visualizer import create_urgency_gauge
-                from src.tools.symptom_checker import symptom_checker
-                
-                if hasattr(symptom_checker, 'last_analysis'):
-                    urgency = symptom_checker.last_analysis.get('urgency', 'moderate')
-                    gauge = create_urgency_gauge(urgency)
-                    st.plotly_chart(gauge, use_container_width=True)
-    except Exception as e:
-        st.caption(f"Visualization unavailable: {e}")
+        st.rerun()
 
 
 def display_welcome_message():
@@ -574,93 +590,16 @@ def main():
     with tab1:
         st.title(f"{APP_ICON} {APP_TITLE}")
         
+        # Display welcome or chat history
         if not st.session_state.messages:
             display_welcome_message()
         else:
-            # Display messages
-            for idx, message in enumerate(st.session_state.messages):
-                with st.chat_message(message["role"]):
-                    st.markdown(message["content"])
-                    
-                    # Show cost/cache info for assistant
-                    if message["role"] == "assistant":
-                        if message.get("cached"):
-                            st.caption("⚡ Retrieved from cache (instant, $0.00)")
-                        
-                        # Show visualizations if tool was used
-                        if message.get("tool_used"):
-                            display_tool_visualizations(message["tool_used"])
-                        
-                        # Export buttons
-                        with st.expander("📥 Export this response"):
-                            col1, col2, col3 = st.columns(3)
-                            
-                            with col1:
-                                single_export = {
-                                    "timestamp": datetime.now().isoformat(),
-                                    "query": st.session_state.messages[idx-1]["content"] if idx > 0 else "",
-                                    "response": message["content"],
-                                    "sources": message.get("sources", [])
-                                }
-                                
-                                st.download_button(
-                                    label="📄 JSON",
-                                    data=json.dumps(single_export, indent=2),
-                                    file_name=f"response_{idx}.json",
-                                    mime="application/json",
-                                    key=f"json_{idx}",
-                                    use_container_width=True
-                                )
-                            
-                            with col2:
-                                output = StringIO()
-                                writer = csv.writer(output)
-                                writer.writerow(["Role", "Content"])
-                                if idx > 0:
-                                    writer.writerow(["user", st.session_state.messages[idx-1]["content"][:500]])
-                                writer.writerow(["assistant", message["content"][:500]])
-                                
-                                st.download_button(
-                                    label="📊 CSV",
-                                    data=output.getvalue(),
-                                    file_name=f"response_{idx}.csv",
-                                    mime="text/csv",
-                                    key=f"csv_{idx}",
-                                    use_container_width=True
-                                )
-                            
-                            with col3:
-                                try:
-                                    messages_to_export = []
-                                    if idx > 0:
-                                        messages_to_export.append(st.session_state.messages[idx-1])
-                                    messages_to_export.append(message)
-                                    
-                                    pdf_bytes = generate_pdf_report(messages_to_export)
-                                    
-                                    st.download_button(
-                                        label="📕 PDF",
-                                        data=pdf_bytes,
-                                        file_name=f"response_{idx}.pdf",
-                                        mime="application/pdf",
-                                        key=f"pdf_{idx}",
-                                        use_container_width=True
-                                    )
-                                except:
-                                    pass
-                        
-                        # Display sources
-                        if (message.get("sources") and 
-                            st.session_state.show_sources):
-                            with st.expander("📚 View Sources"):
-                                for source in message["sources"]:
-                                    st.markdown(f"**Source {source['index']}:** {source['source']}")
-                                    st.text(source['content'])
-                                    st.markdown("---")
+            display_chat_messages()
         
+        # Display full conversation export section
         display_export_section()
         
-        # CHAT INPUT
+        # CHAT INPUT - ALWAYS VISIBLE AT BOTTOM
         if prompt := st.chat_input("Ask me anything about health and medicine..."):
             process_user_input(prompt)
     
